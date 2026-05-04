@@ -1,0 +1,30 @@
+[project]
+name = "kafka-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.136.1",
+    "pytest>=9.0.3",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+include = ["src"] 
+exclude = [
+  "**/test",          # Exclude tests/ folder
+  "**/test_*.py",     # Exclude test_ python files
+  "**/__pycache__",   # Exclude Python cache files
+  "**/.*",            # Exclude hidden folders (.git, .venv, etc) 
+  "**/*.egg-info",    # Exclude package metadata files
+  "**/build",         # Exclude build artifact
+  "**/node_modules"   # Exclude node_modules if any
+]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+useLibraryCodeForTypes = true
+reportMissingImports = "error"
+reportMissingTypeStubs = "none"
+reportUnusedImport = "warning"
